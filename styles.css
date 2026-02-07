@@ -1,14 +1,16 @@
 :root {
-  --bg: #05070f;
-  --bg-deep: #02040a;
-  --blue-1: #0a2a8a;
-  --blue-2: #0c4da8;
-  --blue-3: #0b6bd6;
-  --aqua: #1fb8ff;
-  --white: #f5f7fb;
-  --muted: rgba(245, 247, 251, 0.65);
-  --card: rgba(7, 16, 35, 0.86);
-  --border: rgba(255, 255, 255, 0.08);
+  --bg: #040613;
+  --bg-deep: #02040d;
+  --panel: rgba(8, 12, 30, 0.78);
+  --panel-strong: rgba(10, 16, 40, 0.9);
+  --blue-1: #1457ff;
+  --blue-2: #2578ff;
+  --blue-3: #2db5ff;
+  --aqua: #4fd0ff;
+  --white: #f2f6ff;
+  --muted: rgba(228, 236, 255, 0.7);
+  --border: rgba(144, 179, 255, 0.24);
+  --shadow: 0 20px 55px rgba(2, 8, 28, 0.65);
 }
 
 * {
@@ -19,13 +21,29 @@
 
 body {
   min-height: 100vh;
-  background: radial-gradient(1200px 800px at 15% -10%, #0f2a9a 0%, transparent 60%),
-    radial-gradient(900px 700px at 80% 10%, #0b4c9b 0%, transparent 55%),
-    linear-gradient(140deg, var(--bg) 0%, var(--bg-deep) 100%);
+  background:
+    radial-gradient(900px 680px at -2% 3%, rgba(35, 108, 255, 0.36), transparent 68%),
+    radial-gradient(980px 700px at 104% 8%, rgba(15, 99, 211, 0.34), transparent 66%),
+    linear-gradient(132deg, var(--bg) 0%, var(--bg-deep) 100%);
   color: var(--white);
   font-family: "Manrope", "Unbounded", sans-serif;
   letter-spacing: 0.2px;
   overflow-x: hidden;
+}
+
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: -1;
+  opacity: 0.45;
+  background-image:
+    linear-gradient(rgba(86, 136, 255, 0.08) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(86, 136, 255, 0.08) 1px, transparent 1px);
+  background-size: 42px 42px;
+  -webkit-mask-image: radial-gradient(circle at center, #000 26%, transparent 72%);
+  mask-image: radial-gradient(circle at center, #000 26%, transparent 72%);
 }
 
 .bg {
@@ -38,34 +56,34 @@ body {
 .orb {
   position: absolute;
   border-radius: 50%;
-  filter: blur(40px);
-  opacity: 0.75;
+  filter: blur(60px);
+  opacity: 0.62;
   animation: float 12s ease-in-out infinite;
 }
 
 .orb-1 {
-  width: 420px;
-  height: 420px;
-  background: radial-gradient(circle, rgba(18, 118, 255, 0.9), rgba(5, 8, 25, 0));
-  top: 60px;
-  left: -120px;
+  width: 520px;
+  height: 520px;
+  background: radial-gradient(circle, rgba(34, 123, 255, 0.84), rgba(4, 8, 23, 0));
+  top: 38px;
+  left: -180px;
 }
 
 .orb-2 {
-  width: 520px;
-  height: 520px;
-  background: radial-gradient(circle, rgba(12, 72, 180, 0.95), rgba(4, 6, 20, 0));
-  top: -120px;
-  right: -80px;
+  width: 580px;
+  height: 580px;
+  background: radial-gradient(circle, rgba(20, 95, 225, 0.7), rgba(2, 6, 20, 0));
+  top: -170px;
+  right: -140px;
   animation-delay: -4s;
 }
 
 .orb-3 {
-  width: 360px;
-  height: 360px;
-  background: radial-gradient(circle, rgba(20, 175, 255, 0.85), rgba(4, 6, 20, 0));
-  bottom: -120px;
-  right: 18%;
+  width: 420px;
+  height: 420px;
+  background: radial-gradient(circle, rgba(35, 162, 255, 0.74), rgba(5, 10, 30, 0));
+  bottom: -160px;
+  right: 10%;
   animation-delay: -8s;
 }
 
@@ -78,20 +96,38 @@ body {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  padding: 28px 6vw;
+  padding: 16px 20px;
+  margin: 20px 6vw 0;
   position: sticky;
-  top: 0;
+  top: 14px;
   backdrop-filter: blur(12px);
-  background: linear-gradient(180deg, rgba(4, 6, 16, 0.9) 0%, rgba(4, 6, 16, 0.35) 100%);
-  border-bottom: 1px solid var(--border);
+  background: linear-gradient(180deg, rgba(9, 16, 40, 0.8) 0%, rgba(8, 14, 35, 0.45) 100%);
+  border: 1px solid var(--border);
+  border-radius: 18px;
+  box-shadow: var(--shadow);
   z-index: 10;
 }
 
 .brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  text-decoration: none;
+  color: var(--white);
+}
+
+.brand-logo {
+  height: 26px;
+  width: auto;
+  display: block;
+}
+
+.brand-word {
   font-family: "Unbounded", "Manrope", sans-serif;
-  letter-spacing: 10px;
-  font-size: 12px;
-  font-weight: 500;
+  letter-spacing: 6px;
+  font-size: 11px;
+  font-weight: 600;
+  opacity: 0.9;
 }
 
 .nav {
@@ -103,7 +139,7 @@ body {
   color: var(--muted);
   text-decoration: none;
   font-size: 14px;
-  transition: color 0.3s ease;
+  transition: color 0.2s ease;
 }
 
 .nav a:hover {
@@ -111,7 +147,7 @@ body {
 }
 
 .btn {
-  background: linear-gradient(120deg, var(--blue-3), var(--blue-1));
+  background: linear-gradient(126deg, var(--blue-1), var(--blue-3));
   color: var(--white);
   border: none;
   padding: 12px 22px;
@@ -120,18 +156,19 @@ body {
   cursor: pointer;
   font-size: 14px;
   letter-spacing: 0.3px;
-  box-shadow: 0 20px 50px rgba(6, 30, 90, 0.45);
-  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  box-shadow: 0 14px 28px rgba(10, 66, 180, 0.45);
+  transition: transform 0.2s ease, box-shadow 0.2s ease, filter 0.2s ease;
 }
 
 .btn:hover {
-  transform: translateY(-2px);
-  box-shadow: 0 24px 60px rgba(14, 60, 150, 0.5);
+  transform: translateY(-1px);
+  box-shadow: 0 16px 30px rgba(26, 96, 212, 0.5);
+  filter: brightness(1.04);
 }
 
 .btn.ghost {
-  background: transparent;
-  border: 1px solid rgba(255, 255, 255, 0.2);
+  background: rgba(10, 16, 38, 0.44);
+  border: 1px solid rgba(152, 188, 255, 0.34);
   box-shadow: none;
 }
 
@@ -174,7 +211,7 @@ main {
   display: grid;
   grid-template-columns: 1.15fr 0.85fr;
   gap: 60px;
-  padding: 60px 0 80px;
+  padding: 62px 0 76px;
   align-items: center;
 }
 
@@ -182,9 +219,10 @@ main {
   display: inline-flex;
   align-items: center;
   gap: 8px;
-  padding: 8px 14px;
+  padding: 10px 16px;
   border-radius: 999px;
-  border: 1px solid rgba(255, 255, 255, 0.18);
+  border: 1px solid rgba(145, 186, 255, 0.34);
+  background: rgba(10, 18, 46, 0.56);
   color: var(--muted);
   font-size: 12px;
   letter-spacing: 1.6px;
@@ -193,17 +231,18 @@ main {
 
 h1 {
   font-family: "Unbounded", "Manrope", sans-serif;
-  font-size: clamp(34px, 4vw, 56px);
-  line-height: 1.08;
+  font-size: clamp(35px, 4.5vw, 64px);
+  line-height: 1.02;
   margin: 24px 0 18px;
   text-transform: uppercase;
+  max-width: 820px;
 }
 
 .lead {
   color: var(--muted);
-  font-size: 18px;
+  font-size: 22px;
   max-width: 560px;
-  line-height: 1.6;
+  line-height: 1.45;
 }
 
 .hero-actions {
@@ -240,11 +279,23 @@ h1 {
 }
 
 .hero-card {
-  background: linear-gradient(160deg, rgba(10, 30, 80, 0.92) 0%, rgba(7, 14, 35, 0.8) 100%);
-  border: 1px solid rgba(255, 255, 255, 0.08);
-  border-radius: 28px;
-  padding: 28px;
-  box-shadow: 0 40px 90px rgba(0, 10, 40, 0.6);
+  background: linear-gradient(160deg, rgba(10, 25, 64, 0.88) 0%, rgba(7, 14, 35, 0.78) 100%);
+  border: 1px solid rgba(155, 195, 255, 0.3);
+  border-radius: 26px;
+  padding: 30px;
+  box-shadow: var(--shadow);
+  position: relative;
+}
+
+.hero-card::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  background: linear-gradient(130deg, rgba(62, 120, 255, 0.2), transparent 35%, rgba(56, 196, 255, 0.16));
+  mix-blend-mode: screen;
+  opacity: 0.8;
 }
 
 .card-top {
@@ -258,10 +309,11 @@ h1 {
   width: 58px;
   height: 58px;
   border-radius: 50%;
-  background: rgba(18, 100, 210, 0.85);
+  background: linear-gradient(145deg, rgba(24, 114, 236, 0.95), rgba(39, 170, 255, 0.85));
   display: grid;
   place-items: center;
   font-size: 26px;
+  box-shadow: 0 12px 22px rgba(14, 88, 220, 0.45);
 }
 
 .card-title {
@@ -298,7 +350,7 @@ h1 {
 }
 
 .section {
-  margin: 80px 0;
+  margin: 72px 0;
 }
 
 .section-head {
@@ -313,6 +365,7 @@ h1 {
   font-family: "Unbounded", "Manrope", sans-serif;
   font-size: clamp(26px, 3vw, 38px);
   text-transform: uppercase;
+  line-height: 1.08;
 }
 
 .section-head p {
@@ -324,21 +377,23 @@ h1 {
 .grid {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 20px;
+  gap: 18px;
 }
 
 .tile {
-  padding: 24px;
-  border-radius: 22px;
-  background: rgba(8, 14, 30, 0.8);
-  border: 1px solid rgba(255, 255, 255, 0.06);
+  padding: 24px 22px;
+  border-radius: 18px;
+  background:
+    linear-gradient(165deg, rgba(12, 20, 46, 0.86), rgba(8, 13, 30, 0.86));
+  border: 1px solid rgba(132, 173, 255, 0.28);
   min-height: 180px;
-  transition: transform 0.3s ease, border 0.3s ease;
+  transition: transform 0.2s ease, border 0.2s ease, box-shadow 0.2s ease;
 }
 
 .tile:hover {
-  transform: translateY(-6px);
-  border-color: rgba(60, 130, 255, 0.5);
+  transform: translateY(-3px);
+  border-color: rgba(85, 180, 255, 0.5);
+  box-shadow: 0 10px 24px rgba(7, 31, 86, 0.42);
 }
 
 .tile h3 {
@@ -356,14 +411,20 @@ h1 {
 .cases {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 20px;
+  gap: 18px;
 }
 
 .case {
-  border-radius: 24px;
-  padding: 24px;
-  background: linear-gradient(150deg, rgba(9, 18, 40, 0.9), rgba(6, 10, 25, 0.9));
-  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 18px;
+  padding: 24px 22px;
+  background: linear-gradient(150deg, rgba(10, 19, 44, 0.92), rgba(8, 12, 30, 0.92));
+  border: 1px solid rgba(132, 173, 255, 0.28);
+  transition: transform 0.2s ease, border-color 0.2s ease;
+}
+
+.case:hover {
+  transform: translateY(-2px);
+  border-color: rgba(85, 180, 255, 0.5);
 }
 
 .case-title {
@@ -422,9 +483,10 @@ h1 {
   justify-content: space-between;
   gap: 24px;
   padding: 36px 40px;
-  border-radius: 28px;
-  background: linear-gradient(120deg, rgba(12, 62, 180, 0.9), rgba(10, 20, 50, 0.9));
-  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 22px;
+  background: linear-gradient(118deg, rgba(15, 66, 190, 0.92), rgba(8, 20, 58, 0.94));
+  border: 1px solid rgba(164, 198, 255, 0.32);
+  box-shadow: var(--shadow);
 }
 
 .cta h2 {
@@ -446,14 +508,20 @@ h1 {
 .split {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 20px;
+  gap: 18px;
 }
 
 .split-card {
-  padding: 26px;
-  border-radius: 24px;
-  background: rgba(7, 12, 26, 0.88);
-  border: 1px solid rgba(255, 255, 255, 0.08);
+  padding: 24px 22px;
+  border-radius: 18px;
+  background: linear-gradient(150deg, rgba(10, 18, 42, 0.9), rgba(8, 12, 30, 0.9));
+  border: 1px solid rgba(132, 173, 255, 0.28);
+  transition: transform 0.2s ease, border-color 0.2s ease;
+}
+
+.split-card:hover {
+  transform: translateY(-2px);
+  border-color: rgba(85, 180, 255, 0.5);
 }
 
 .split-card h3 {
@@ -485,15 +553,21 @@ h1 {
 
 .team {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 20px;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18px;
 }
 
 .team-card {
-  padding: 24px;
-  border-radius: 24px;
-  background: rgba(7, 12, 26, 0.88);
-  border: 1px solid rgba(255, 255, 255, 0.08);
+  padding: 22px;
+  border-radius: 18px;
+  background: linear-gradient(150deg, rgba(10, 18, 42, 0.9), rgba(8, 12, 30, 0.9));
+  border: 1px solid rgba(132, 173, 255, 0.28);
+  transition: transform 0.2s ease, border-color 0.2s ease;
+}
+
+.team-card:hover {
+  transform: translateY(-2px);
+  border-color: rgba(85, 180, 255, 0.5);
 }
 
 .team-name {
@@ -525,11 +599,19 @@ h1 {
   width: 100%;
   border-radius: 14px;
   border: 1px solid rgba(255, 255, 255, 0.16);
-  background: rgba(5, 8, 20, 0.6);
+  background: rgba(5, 8, 20, 0.76);
   color: var(--white);
   padding: 12px 14px;
   font-family: "Manrope", sans-serif;
   font-size: 14px;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.lead-form input:focus,
+.lead-form textarea:focus {
+  outline: none;
+  border-color: rgba(79, 208, 255, 0.72);
+  box-shadow: 0 0 0 3px rgba(53, 178, 255, 0.24);
 }
 
 .lead-form input::placeholder,
@@ -544,7 +626,7 @@ h1 {
 .faq-grid {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 20px;
+  gap: 18px;
 }
 
 .footer {
@@ -581,6 +663,7 @@ h1 {
 
   .topbar {
     align-items: flex-start;
+    top: 8px;
   }
 
   .topbar-actions {
@@ -605,11 +688,17 @@ h1 {
   .topbar {
     flex-wrap: wrap;
     gap: 16px;
+    margin: 14px 4vw 0;
+    padding: 14px;
   }
 
   .nav {
     flex-wrap: wrap;
     gap: 14px;
+  }
+
+  .brand-word {
+    display: none;
   }
 
   .topbar-actions {
@@ -623,6 +712,10 @@ h1 {
 
   .stats {
     flex-direction: column;
+  }
+
+  .stats > div {
+    min-width: 0;
   }
 
   .section-head {
